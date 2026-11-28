@@ -11,9 +11,11 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-059669?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Framer Motion](https://img.shields.io/badge/Framer_Motion-Animated-0F172A?style=for-the-badge&logo=framer&logoColor=34D399)](https://www.framer.com/motion/)
 [![Tests](https://img.shields.io/badge/Vitest-18%2F18_Passing-10B981?style=for-the-badge&logo=vitest&logoColor=white)](#-testing--verification)
-[![Vercel](https://img.shields.io/badge/Vercel-Ready-0F172A?style=for-the-badge&logo=vercel&logoColor=white)](#-deploy-to-vercel)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-059669?style=for-the-badge&logo=vercel&logoColor=white)](https://spendwise-ruddy-phi.vercel.app/)
 
-[Features](#-core-features) • [Calculators](#-financial-calculator-center-18-tools) • [Architecture](#-architecture--project-structure) • [Quick Start](#-quick-start) • [Deploy](#-deploy-to-vercel) • [Privacy & Legal](#-legal-trust--compliance)
+**[Live App: spendwise-ruddy-phi.vercel.app](https://spendwise-ruddy-phi.vercel.app/)**
+
+[Live Demo](https://spendwise-ruddy-phi.vercel.app/) • [Features](#-core-features) • [Calculators](#-financial-calculator-center-18-tools) • [Architecture](#-architecture--project-structure) • [Quick Start](#-quick-start) • [Deploy](#-deploy-to-vercel) • [Privacy & Legal](#-legal-trust--compliance)
 
 </div>
 
@@ -199,6 +201,8 @@ SpendWise ships with an integrated **Trust & Legal Center** accessible from the 
 ---
 
 ## Deploy to Vercel
+
+**Live Production Deployment:** [https://spendwise-ruddy-phi.vercel.app/](https://spendwise-ruddy-phi.vercel.app/)
 
 This repository is pre-configured with [`vercel.json`](./vercel.json) for React Router SPA rewrites, security headers (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`), and immutable `/assets/*` caching.
 

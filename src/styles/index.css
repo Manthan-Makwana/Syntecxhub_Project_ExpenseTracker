@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --sw-primary: #059669;
+  --sw-primary-hover: #047857;
+  --sw-accent: #d1fae5;
+  --sw-secondary: #0f172a;
+  --sw-bg: #f8fafc;
+  --sw-surface: #ffffff;
+  --sw-surface-muted: #f1f5f9;
+  --sw-text: #0f172a;
+  --sw-text-secondary: #64748b;
+  --sw-border: #e2e8f0;
+  --sw-success: #059669;
+  --sw-danger: #dc2626;
+  --sw-warning: #d97706;
+}
+
+.dark {
+  --sw-primary: #10b981;
+  --sw-primary-hover: #059669;
+  --sw-accent: #064e3b;
+  --sw-secondary: #f8fafc;
+  --sw-bg: #0b1120;
+  --sw-surface: #111827;
+  --sw-surface-muted: #1e293b;
+  --sw-text: #f8fafc;
+  --sw-text-secondary: #94a3b8;
+  --sw-border: #1e293b;
+}
+
+@layer base {
+  html,
+  body {
+    font-family:
+      'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+      Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: var(--sw-bg);
+    color: var(--sw-text);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle custom scrollbar for popovers and notification feeds */
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.dark .thin-scrollbar {
+  scrollbar-color: #334155 transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 999px;
+}
+
+.dark .thin-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #334155;
+}
+
+/* Print styles for Reports page */
+@media print {
+  aside,
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #182230 !important;
+  }
+}

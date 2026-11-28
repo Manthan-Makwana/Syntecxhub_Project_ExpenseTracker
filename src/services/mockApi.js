@@ -1,4 +1,4 @@
-import { createSeedDatabase } from './seedData';
+import { createEmptyDatabase, createSeedDatabase } from './seedData';
 
 export const STORAGE_KEY = 'spendwise_db_v1';
 
@@ -60,9 +60,9 @@ function readDatabase() {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) {
-      const seeded = createSeedDatabase();
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
-      return seeded;
+      const emptyDb = createEmptyDatabase();
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(emptyDb));
+      return emptyDb;
     }
     const parsed = JSON.parse(raw);
     const migrated = migrateDatabase(parsed);
@@ -71,7 +71,7 @@ function readDatabase() {
     }
     return migrated;
   } catch {
-    return createSeedDatabase();
+    return createEmptyDatabase();
   }
 }
 
@@ -122,6 +122,12 @@ export async function mockApiRequest(
     const fresh = createSeedDatabase();
     writeDatabase(fresh);
     return fresh;
+  }
+
+  if (method === 'POST' && resource === 'clear') {
+    const emptyDb = createEmptyDatabase();
+    writeDatabase(emptyDb);
+    return emptyDb;
   }
 
   if (method === 'POST' && resource === 'import-backup') {
@@ -306,4 +312,5 @@ export const spendwiseApi = {
   updateProfile: (data, opts) =>
     mockApiRequest('PATCH', '/profile', { ...opts, body: data }),
   resetDemoData: (opts) => mockApiRequest('POST', '/reset', opts),
+  clearAllData: (opts) => mockApiRequest('POST', '/clear', opts),
 };

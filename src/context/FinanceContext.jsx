@@ -800,6 +800,25 @@ export function FinanceProvider({ children }) {
     showToast('Demo financial data restored.', 'info');
   }, [showToast]);
 
+  const clearAllData = useCallback(async () => {
+    const emptyDb = await spendwiseApi.clearAllData();
+    setTransactions(emptyDb.transactions);
+    setCategories(emptyDb.categories);
+    setBudgets(emptyDb.budgets);
+    setGoals(emptyDb.goals);
+    setRecurring(emptyDb.recurring);
+    setAccounts(emptyDb.accounts);
+    setTransfers(emptyDb.transfers);
+    setDebts(emptyDb.debts);
+    setSplitGroups(emptyDb.splitGroups);
+    setFutureExpenses(emptyDb.futureExpenses);
+    setCalcHistory(emptyDb.calcHistory);
+    setCalcFavorites(emptyDb.calcFavorites);
+    setSettings(emptyDb.settings);
+    setProfile(emptyDb.profile);
+    showToast('All data cleared. Workspace reset to ₹0.', 'info');
+  }, [showToast]);
+
   const liquidCashTotal = useMemo(
     () =>
       fromPaise(
@@ -959,6 +978,7 @@ export function FinanceProvider({ children }) {
       updateProfile,
       importFullBackup,
       resetDemoData,
+      clearAllData,
     }),
     [
       transactions,
@@ -1037,6 +1057,7 @@ export function FinanceProvider({ children }) {
       updateProfile,
       importFullBackup,
       resetDemoData,
+      clearAllData,
     ]
   );
 

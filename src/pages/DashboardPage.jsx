@@ -132,6 +132,7 @@ export function DashboardPage() {
     safeToSpend,
     insights,
     healthScore,
+    resetDemoData,
   } = useFinance();
 
   const navigate = useNavigate();
@@ -274,6 +275,11 @@ export function DashboardPage() {
             <Button variant="secondary" size="sm" onClick={() => navigate('/reports')}>
               View Reports
             </Button>
+            {transactions.length === 0 && (
+              <Button variant="ghost" size="sm" onClick={() => void resetDemoData()}>
+                Load Sample Data
+              </Button>
+            )}
           </>
         }
       />

@@ -881,3 +881,44 @@ export function createSeedDatabase() {
     profile: structuredClone(SEED_PROFILE),
   };
 }
+
+export function createEmptyDatabase() {
+  return {
+    schemaVersion: 2,
+    transactions: [],
+    categories: structuredClone(SEED_CATEGORIES),
+    budgets: [],
+    goals: [],
+    recurring: [],
+    accounts: [],
+    transfers: [],
+    debts: [],
+    splitGroups: [],
+    futureExpenses: [],
+    calcHistory: [],
+    calcFavorites: [],
+    settings: {
+      currency: 'INR',
+      theme: 'light',
+      dailyAlertLimit: 0,
+      largeExpenseThreshold: 0,
+      lowBalanceWarning: 0,
+      weekStartsOn: 'Monday',
+      compactNumbers: false,
+      inAppReminders: true,
+      privacyMode: false,
+    },
+    profile: {
+      fullName: 'Guest User',
+      email: '',
+      role: 'Personal Finance',
+      city: '',
+      monthlyIncomeTarget: 0,
+      targetSavingsRate: 0,
+      riskProfile: 'Balanced',
+      memberSince: new Date().toISOString().slice(0, 10),
+      avatarPreset: 'initials',
+      avatarDataUrl: '',
+    },
+  };
+}

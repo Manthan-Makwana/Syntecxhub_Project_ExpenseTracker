@@ -13,6 +13,7 @@ export function SettingsPage() {
     transactions,
     updateSettings,
     resetDemoData,
+    clearAllData,
     importFullBackup,
     importTransactionsBatch,
     showToast,
@@ -20,6 +21,7 @@ export function SettingsPage() {
 
   const [form, setForm] = useState(settings);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [confirmClear, setConfirmClear] = useState(false);
   const [importStatus, setImportStatus] = useState('');
 
   const jsonInputRef = useRef(null);
@@ -271,30 +273,47 @@ export function SettingsPage() {
       </Card>
 
       <Card
-        title="Reset Demo Workspace"
-        subtitle="Restore the initial multi-month Indian Rupee dataset"
+        title="Workspace Data & Demo Mode"
+        subtitle="Load sample Indian Rupee data to preview features, or clear everything back to ₹0"
       >
         <div className="flex flex-wrap items-center justify-between gap-4">
           <p className="max-w-md text-xs text-[#667085] dark:text-[#94A3B8]">
-            Existing data is never overwritten automatically. Confirm below only if you want to
-            replace all local records with default demo data.
+            New workspaces start completely empty at ₹0. You can load sample demo data to explore
+            charts and calculators, or wipe all local records for a fresh start.
           </p>
-          <Button variant="danger" onClick={() => setConfirmReset(true)}>
-            <RotateCcw size={15} /> Reset Demo Data
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="secondary" onClick={() => setConfirmReset(true)}>
+              <RotateCcw size={15} /> Load Sample Demo Data
+            </Button>
+            <Button variant="danger" onClick={() => setConfirmClear(true)}>
+              Clear All Data (₹0)
+            </Button>
+          </div>
         </div>
       </Card>
 
       <ConfirmDialog
         open={confirmReset}
-        title="Restore initial demo data?"
-        description="All custom transactions, accounts, debts, budgets, goals, and calculator history in LocalStorage will be replaced with default demo data."
-        confirmLabel="Restore Demo Data"
+        title="Load sample demo data?"
+        description="Your current LocalStorage records will be replaced with the multi-month Indian Rupee sample dataset."
+        confirmLabel="Load Demo Data"
         onConfirm={async () => {
           await resetDemoData();
           setConfirmReset(false);
         }}
         onCancel={() => setConfirmReset(false)}
+      />
+
+      <ConfirmDialog
+        open={confirmClear}
+        title="Clear all financial data?"
+        description="All transactions, accounts, transfers, budgets, goals, debts, and history in LocalStorage will be permanently cleared back to ₹0."
+        confirmLabel="Clear Everything"
+        onConfirm={async () => {
+          await clearAllData();
+          setConfirmClear(false);
+        }}
+        onCancel={() => setConfirmClear(false)}
       />
     </div>
   );

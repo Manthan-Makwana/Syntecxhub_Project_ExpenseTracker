@@ -4,7 +4,8 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { AppRoutes } from '../App';
 import { FinanceProvider } from '../context/FinanceContext';
-import { migrateDatabase, spendwiseApi } from '../services/mockApi';
+import { migrateDatabase, spendwiseApi, STORAGE_KEY } from '../services/mockApi';
+import { createSeedDatabase } from '../services/seedData';
 import {
   calculateCagr,
   calculateDiscount,
@@ -132,6 +133,7 @@ describe('Spendwise 2.0 Mathematical & Financial Engines', () => {
 describe('Spendwise 2.0 UI, Routing & Hooks Integration', () => {
   beforeEach(() => {
     window.localStorage.clear();
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(createSeedDatabase()));
   });
 
   afterEach(() => {
@@ -518,5 +520,17 @@ describe('Spendwise 2.0 UI, Routing & Hooks Integration', () => {
     );
     expect(savedConsent.analytics).toBe(true);
     expect(savedConsent.preferences).toBe(true);
+  }, 15000);
+
+  it('starts with zero balances and empty collections for a first-time user with no LocalStorage data', async () => {
+    window.localStorage.clear();
+    renderSpendwise(['/dashboard']);
+
+    expect(
+      await screen.findByText(/No transactions in this range/i, {}, { timeout: 10000 })
+    ).toBeInTheDocument();
+    expect(screen.queryByText('₹1,90,634')).not.toBeInTheDocument();
+    expect(screen.getAllByText('₹0').length).toBeGreaterThanOrEqual(4);
+    expect(screen.getByRole('button', { name: /load sample data/i })).toBeInTheDocument();
   }, 15000);
 });

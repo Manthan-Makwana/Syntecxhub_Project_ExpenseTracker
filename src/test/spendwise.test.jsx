@@ -289,7 +289,7 @@ describe('Spendwise 2.0 UI, Routing & Hooks Integration', () => {
 
     const dialog = screen.getByRole('dialog', { name: /notification center/i });
     expect(dialog).toBeInTheDocument();
-    expect(within(dialog).getByText(/Netflix Ultra HD/i)).toBeInTheDocument();
+    expect(within(dialog).getByText(/Housing & Rent at 92%/i)).toBeInTheDocument();
 
     await user.click(within(dialog).getByRole('button', { name: /clear all/i }));
     expect(within(dialog).getByText(/you're all caught up/i)).toBeInTheDocument();
@@ -522,15 +522,33 @@ describe('Spendwise 2.0 UI, Routing & Hooks Integration', () => {
     expect(savedConsent.preferences).toBe(true);
   }, 15000);
 
-  it('starts with zero balances and empty collections for a first-time user with no LocalStorage data', async () => {
+  it('requires first-time user to create a local ID and starts with zero balances in LocalStorage', async () => {
+    const user = userEvent.setup();
     window.localStorage.clear();
     renderSpendwise(['/dashboard']);
+
+    expect(
+      await screen.findByRole(
+        'heading',
+        { name: /Create Your Local SpendWise ID/i },
+        {},
+        { timeout: 10000 }
+      )
+    ).toBeInTheDocument();
+
+    await user.type(screen.getByLabelText(/Full Name/i), 'Manthan Makwana');
+    await user.type(screen.getByLabelText(/Email or Local User ID/i), 'manthan@spendwise.in');
+    await user.click(screen.getByRole('button', { name: /Create Local ID & Start/i }));
 
     expect(
       await screen.findByText(/No transactions in this range/i, {}, { timeout: 10000 })
     ).toBeInTheDocument();
     expect(screen.queryByText('₹1,90,634')).not.toBeInTheDocument();
     expect(screen.getAllByText('₹0').length).toBeGreaterThanOrEqual(4);
-    expect(screen.getByRole('button', { name: /load sample data/i })).toBeInTheDocument();
+
+    const savedDb = JSON.parse(window.localStorage.getItem(STORAGE_KEY));
+    expect(savedDb.profile.fullName).toBe('Manthan Makwana');
+    expect(savedDb.profile.email).toBe('manthan@spendwise.in');
+    expect(savedDb.profile.id).toMatch(/^sw-/);
   }, 15000);
 });

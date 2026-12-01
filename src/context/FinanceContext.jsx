@@ -62,15 +62,7 @@ export function FinanceProvider({ children }) {
     inAppReminders: true,
     privacyMode: false,
   });
-  const [profile, setProfile] = useState({
-    fullName: 'Aarav Kulkarni',
-    email: 'aarav.kulkarni@spendwise.in',
-    role: 'Senior Product Engineer',
-    city: 'Bengaluru, Karnataka',
-    monthlyIncomeTarget: 110000,
-    targetSavingsRate: 30,
-    riskProfile: 'Balanced',
-  });
+  const [profile, setProfile] = useState(null);
 
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -751,9 +743,22 @@ export function FinanceProvider({ children }) {
 
   const updateProfile = useCallback(
     async (payload) => {
-      const updated = await spendwiseApi.updateProfile(payload);
+      if (payload === null) {
+        await spendwiseApi.updateProfile(null);
+        setProfile(null);
+        showToast('Signed out of local ID.', 'info');
+        return null;
+      }
+      const enriched = {
+        ...payload,
+        id: payload.id || `sw-${Date.now().toString(36)}`,
+        memberSince: payload.memberSince || new Date().toISOString().slice(0, 10),
+        avatarPreset: payload.avatarPreset || 'initials',
+        avatarDataUrl: payload.avatarDataUrl || '',
+      };
+      const updated = await spendwiseApi.updateProfile(enriched);
       setProfile(updated);
-      showToast('Profile updated.');
+      showToast(payload.id ? 'Profile updated.' : 'Local SpendWise ID created.');
       return updated;
     },
     [showToast]

@@ -52,7 +52,12 @@ export function migrateDatabase(parsed) {
       ? parsed.calcFavorites
       : fallback.calcFavorites,
     settings: parsed.settings ? { ...fallback.settings, ...parsed.settings } : fallback.settings,
-    profile: parsed.profile ? { ...fallback.profile, ...parsed.profile } : fallback.profile,
+    profile:
+      parsed.profile === null
+        ? null
+        : parsed.profile
+          ? { ...fallback.profile, ...parsed.profile }
+          : fallback.profile,
   };
 }
 
@@ -146,11 +151,11 @@ export async function mockApiRequest(
   }
 
   if (resource === 'profile') {
-    if (method === 'GET') return { ...db.profile };
+    if (method === 'GET') return db.profile ? { ...db.profile } : null;
     if (method === 'PATCH') {
-      db.profile = { ...db.profile, ...body };
+      db.profile = body === null ? null : { ...(db.profile || {}), ...body };
       writeDatabase(db);
-      return { ...db.profile };
+      return db.profile ? { ...db.profile } : null;
     }
   }
 

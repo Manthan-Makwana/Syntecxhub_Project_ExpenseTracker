@@ -22,6 +22,7 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-do
 import { SpendwiseBrand } from '../assets/brandLogo';
 import { CommandPalette } from '../components/CommandPalette';
 import { CookieConsentBanner } from '../components/CookieConsentBanner';
+import { CreateLocalIdScreen } from '../components/CreateLocalIdScreen';
 import { PresetAvatar } from '../components/illustrations/FinanceIllustrations';
 import { GlobalLedgerSearch } from '../components/GlobalLedgerSearch';
 import { NotificationCenter } from '../components/NotificationCenter';
@@ -39,6 +40,7 @@ import {
 export function AppLayout() {
   const {
     profile,
+    updateProfile,
     settings,
     isLoading,
     error,
@@ -136,12 +138,23 @@ export function AppLayout() {
   }, []);
 
   const initials = useMemo(() => {
-    const parts = (profile.fullName || 'SP').trim().split(/\s+/);
+    const parts = (profile?.fullName || 'SW').trim().split(/\s+/);
     return parts
       .slice(0, 2)
       .map((p) => p[0]?.toUpperCase())
       .join('');
-  }, [profile.fullName]);
+  }, [profile?.fullName]);
+
+  const isPublicLegalRoute = [
+    '/privacy-policy',
+    '/terms',
+    '/security',
+    '/cookies',
+    '/disclaimer',
+    '/help',
+  ].includes(location.pathname);
+
+  const needsLocalId = !isLoading && !error && !profile?.id && !isPublicLegalRoute;
 
   const allNavItemsMap = useMemo(() => {
     const map = new Map();
@@ -341,7 +354,7 @@ export function AppLayout() {
                 aria-label="User profile menu"
                 aria-expanded={profileMenuOpen}
               >
-                {profile.avatarDataUrl ? (
+                {profile?.avatarDataUrl ? (
                   <img
                     src={profile.avatarDataUrl}
                     alt={profile.fullName || 'User avatar'}
@@ -349,7 +362,7 @@ export function AppLayout() {
                   />
                 ) : (
                   <PresetAvatar
-                    presetId={profile.avatarPreset || 'initials'}
+                    presetId={profile?.avatarPreset || 'initials'}
                     initials={initials}
                     sizeClass="h-6 w-6 text-[11px]"
                   />
@@ -359,8 +372,12 @@ export function AppLayout() {
               {profileMenuOpen && (
                 <div className="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-[#E4E7EC] bg-white p-2 shadow-xl dark:border-[#233040] dark:bg-[#121A23]">
                   <div className="border-b border-[#E4E7EC] px-2.5 py-2 dark:border-[#233040]">
-                    <p className="truncate text-xs font-semibold">{profile.fullName}</p>
-                    <p className="truncate text-[11px] text-[#667085]">{profile.email}</p>
+                    <p className="truncate text-xs font-semibold">
+                      {profile?.fullName || 'No Local ID Yet'}
+                    </p>
+                    <p className="truncate text-[11px] text-[#667085]">
+                      {profile?.email || 'Create an ID to get started'}
+                    </p>
                   </div>
                   <div className="mt-1 space-y-0.5 text-xs">
                     <Link
@@ -387,6 +404,18 @@ export function AppLayout() {
                     >
                       Help &amp; Formulas
                     </Link>
+                    {profile?.id && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setProfileMenuOpen(false);
+                          void updateProfile(null);
+                        }}
+                        className="mt-1 w-full rounded-lg border-t border-[#E4E7EC] px-2.5 py-2 text-left font-medium text-[#DC2626] hover:bg-[#FEF2F2] dark:border-[#233040] dark:hover:bg-[#DC2626]/15"
+                      >
+                        Switch / Sign Out Local ID
+                      </button>
+                    )}
                   </div>
                 </div>
               )}
@@ -622,6 +651,8 @@ export function AppLayout() {
               Retry Sync
             </Button>
           </div>
+        ) : needsLocalId ? (
+          <CreateLocalIdScreen />
         ) : (
           <Suspense fallback={<PageSkeleton />}>
             <motion.div

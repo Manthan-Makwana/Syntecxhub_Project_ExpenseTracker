@@ -852,6 +852,7 @@ export const SEED_SETTINGS = {
 };
 
 export const SEED_PROFILE = {
+  id: 'sw-demo-aarav',
   fullName: 'Aarav Kulkarni',
   email: 'aarav.kulkarni@spendwise.in',
   role: 'Senior Product Engineer',
@@ -908,17 +909,6 @@ export function createEmptyDatabase() {
       inAppReminders: true,
       privacyMode: false,
     },
-    profile: {
-      fullName: 'Guest User',
-      email: '',
-      role: 'Personal Finance',
-      city: '',
-      monthlyIncomeTarget: 0,
-      targetSavingsRate: 0,
-      riskProfile: 'Balanced',
-      memberSince: new Date().toISOString().slice(0, 10),
-      avatarPreset: 'initials',
-      avatarDataUrl: '',
-    },
+    profile: null,
   };
 }
